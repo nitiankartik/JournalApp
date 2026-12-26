@@ -20,14 +20,14 @@ public class UserService {
     private UserRepository userRepository;
     private static final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-    public User saveNewUser(User user) {
-        return userRepository.save(user);
+    public void saveEntry(User user) {
+        userRepository.save(user);
     }
 
-    public User saveEntry(User user) {
+    public void saveNewUser(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setRoles(Collections.singletonList("USER"));
-        return userRepository.save(user);
+        userRepository.save(user);
     }
 
     public List<User> getAll() {
