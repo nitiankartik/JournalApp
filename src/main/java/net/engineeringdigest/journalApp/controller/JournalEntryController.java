@@ -36,7 +36,7 @@ public class JournalEntryController {
     public ResponseEntity<JournalEntry> createEntry(@RequestBody JournalEntry myEntry, @PathVariable String username) {
         try {
             journalEntryService.saveEntry(myEntry, username);
-            return new ResponseEntity<>(myEntry, HttpStatus.OK);
+            return new ResponseEntity<>(myEntry, HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
