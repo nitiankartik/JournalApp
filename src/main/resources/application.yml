@@ -1,8 +1,3 @@
 spring:
-  config:
-    import: optional:file:.env[.properties]
-  data:
-    mongodb:
-      uri: ${MONGODB_URI}
-      auto-index-creation: true
-      database: journaldb
+  profiles:
+    active: dev
