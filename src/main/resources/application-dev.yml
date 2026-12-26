@@ -6,3 +6,10 @@ spring:
       uri: ${MONGODB_URI}
       auto-index-creation: true
       database: journaldb
+
+logging:
+  level:
+    root: INFO
+    net:
+      engineeringdigest:
+        journalApp: DEBUG
