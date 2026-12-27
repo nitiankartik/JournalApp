@@ -12,6 +12,6 @@ public class UserRepositoryImplTests {
 
     @Test
     public void test() {
-        userRepository.getUserForSentimentAnalysis();
+        userRepository.getUserForSA();
     }
 }
