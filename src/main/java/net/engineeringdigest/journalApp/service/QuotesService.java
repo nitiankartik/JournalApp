@@ -3,10 +3,10 @@ package net.engineeringdigest.journalApp.service;
 import net.engineeringdigest.journalApp.api.response.QuotesResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
-@Component
+@Service
 public class QuotesService {
 
     @Autowired
