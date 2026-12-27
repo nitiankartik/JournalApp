@@ -2,6 +2,7 @@ package net.engineeringdigest.journalApp.controller;
 
 import net.engineeringdigest.journalApp.Entity.JournalEntry;
 import net.engineeringdigest.journalApp.Entity.User;
+import net.engineeringdigest.journalApp.api.response.QuotesResponse;
 import net.engineeringdigest.journalApp.service.JournalEntryService;
 import net.engineeringdigest.journalApp.service.QuotesService;
 import net.engineeringdigest.journalApp.service.UserService;
@@ -51,6 +52,13 @@ public class UserController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String response = "Hi " + authentication.getName() + "! " + quotesService.getQuote().getActivity() + ".";
         return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @PostMapping
+    public ResponseEntity<?> testing() {
+        SecurityContextHolder.getContext().getAuthentication();
+        QuotesResponse quotesResponse = quotesService.postQuote();
+        return new ResponseEntity<>(quotesResponse, HttpStatus.OK);
     }
 
 

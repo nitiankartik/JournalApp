@@ -7,4 +7,8 @@ import lombok.Data;
 public class QuotesResponse {
     @JsonProperty("activity")
     private String activity;
+
+    private String title;
+    private String body;
+    private long userId;
 }
