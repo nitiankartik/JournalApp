@@ -2,6 +2,7 @@ package net.engineeringdigest.journalApp.service;
 
 import net.engineeringdigest.journalApp.api.response.QuotesResponse;
 import net.engineeringdigest.journalApp.cache.AppCache;
+import net.engineeringdigest.journalApp.constants.CommonConstants;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
@@ -23,9 +24,21 @@ public class QuotesService {
 //    @Value("${quotesService.api.post:}")
 //    private String POST_API;
 
-    public QuotesResponse getQuote() {
-        ResponseEntity<QuotesResponse> response = restTemplate.exchange(GET_API, HttpMethod.GET, null, QuotesResponse.class);
-        return response.getBody();
+    @Autowired
+    RedisService redisService;
+
+    public QuotesResponse getQuote(String type) {
+        QuotesResponse quotesResponse = redisService.get("type_of_" + type, QuotesResponse.class);
+        if(quotesResponse != null) {
+            return quotesResponse;
+        }
+        String url = GET_API.replace(CommonConstants.TYPE, type);
+        ResponseEntity<QuotesResponse[]> response = restTemplate.exchange(url, HttpMethod.GET, null, QuotesResponse[].class);
+        QuotesResponse[] body = response.getBody();
+        if(body != null) {
+            redisService.set("type_of_"+type, body[(int) (Math.random() * body.length)], 300L);
+        }
+        return (body != null && body.length > 0) ? body[(int) (Math.random() * body.length)] : null;
     }
 
     public QuotesResponse postQuote() {

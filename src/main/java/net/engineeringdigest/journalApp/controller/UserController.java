@@ -50,7 +50,7 @@ public class UserController {
     @GetMapping
     public ResponseEntity<?> greeting() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String response = "Hi " + authentication.getName() + "! " + quotesService.getQuote().getActivity() + ".";
+        String response = "Hi " + authentication.getName() + "! " + quotesService.getQuote("education").getActivity() + ".";
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
