@@ -1,3 +1,8 @@
 spring:
   profiles:
     active: dev
+
+quotesService:
+  api:
+    get: ${QuotesService_GET_API}
+    post: ${QuotesService_POST_API}

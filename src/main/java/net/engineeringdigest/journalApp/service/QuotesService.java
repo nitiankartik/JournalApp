@@ -2,6 +2,7 @@ package net.engineeringdigest.journalApp.service;
 
 import net.engineeringdigest.journalApp.api.response.QuotesResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -12,8 +13,11 @@ public class QuotesService {
     @Autowired
     private RestTemplate restTemplate;
 
-    private static final String GET_API = "https://bored-api.appbrewery.com/random";
-    private static final String POST_API = "https://jsonplaceholder.typicode.com/posts";
+    @Value("${quotesService.api.get:}")
+    private String GET_API;
+
+    @Value("${quotesService.api.post:}")
+    private String POST_API;
 
     public QuotesResponse getQuote() {
         ResponseEntity<QuotesResponse> response = restTemplate.exchange(GET_API, HttpMethod.GET, null, QuotesResponse.class);
