@@ -13,7 +13,7 @@ public class UserRepositoryImpl {
     @Autowired
     private MongoTemplate mongoTemplate;
 
-    public List<User> getUserForSentimentAnalysis() {
+    public List<User> getUserForSA() {
         Query query = new Query();
 //        query.addCriteria(Criteria.where("email").exists(true));
 //        query.addCriteria(Criteria.where("email").ne(null).ne(""));
